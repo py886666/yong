@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>日常 · py886666</title>
+<title>{{ site.title }}</title>
 <style>
-  :root{
+:root{
     --bg:#f6f7f9;
     --card:#ffffff;
     --ink:#1f2328;
@@ -109,52 +109,15 @@
     <p class="lede">没有主题，也不打算有主题。想到什么就写在这里，像抽屉里随手放的便签。</p>
     <div class="meta">
       <span><i class="dot"></i>2026 年 11 月 18 日开张</span>
-      <span>第 2 条记录</span>
+      <span>第 {{ site.posts.size }} 条记录</span>
     </div>
   </header>
 
-  <article>
-    <h2>第一天</h2>
-    <p class="when">2026年11月18日 · 星期三</p>
-    <p>今天第一次把 GitHub 的 Pages 用起来。申请这个网址的过程比想象中简单：建一个公开仓库，放一个 <code>index.html</code>，在设置里指定分支，等一两分钟，它就出现在互联网上了。</p>
-    <p>说实话有点微妙——这么容易就有了一块属于自己的地址。以前总觉得「拥有一个网站」是件挺大的事，结果它只是一次 Commit 的距离。</p>
-    <div class="pull">值得记下来的一点：门槛低的事情，往往输在没人真的动手。</div>
-  </article>
-
-  <article>
-    <h2>随手一句</h2>
-    <p class="when">2026年11月30日 · 星期一</p>
-    <p>Where you are, there the world is</p>
-  </article>
-
-  <article>
-    <h2>关于「记录」这件事</h2>
-    <p class="when">随手写</p>
-    <p>我一直不太会写日记。坐下来打开文档，脑子里就开始盘算「这值不值得写」「会不会有人看」，然后就什么都写不出来了。</p>
-    <p>后来发现症结在于：把记录当成作品，就会卡；把它当成留痕，就顺了。一个网站的好处是它可以一直空着，也可以随手补一句，不需要给谁交代。</p>
-    <p>所以这里大概会是这样：</p>
-    <ul class="plain">
-      <li>今天读到的半句话，随手抄一下</li>
-      <li>某个折腾了很久终于跑通的命令</li>
-      <li>走路时想到、回家后还记得的一个念头</li>
-      <li>偶尔没话可说，那就空着</li>
-    </ul>
-  </article>
-
-  <article>
-    <h2>三条清单</h2>
-    <p class="when">写给以后翻到这里的人</p>
-    <p>如果以后我把这件事坚持下来了，那大概率是因为守住了这三条：</p>
-    <ul class="plain">
-      <li>写短一点。三百字写完就停，不为了凑长度展开。</li>
-      <li>写粗一点。不修措辞，回头改得动的只有错别字。</li>
-      <li>写频繁一点。一个月一次，说明它已经死了。</li>
-    </ul>
-  </article>
+  {{ content }}
 
   <footer>
     <span>© 2026 py886666</span>
-    <span><a href="https://github.com/py886666/yong">仓库地址</a> · 纯手写 HTML，无框架</span>
+    <span><a href="https://github.com/py886666/yong">仓库地址</a> · Jekyll + GitHub Pages</span>
   </footer>
 
 </div>
