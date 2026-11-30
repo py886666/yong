@@ -6,5 +6,5 @@ markdown: kramdown
 permalink: /:year/:month/:day/:title/
 plugins:
   - jekyll-paginate
-paginate: 5
+paginate: 3
 paginate_path: "/page:num/"
