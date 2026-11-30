@@ -14,6 +14,10 @@ title: 日常 · py886666
 <nav class="pager" id="pager" style="display:none;">
   <button class="pager-btn" id="prevBtn" onclick="goPage(-1)">← 上一页</button>
   <span class="pager-info" id="pageInfo"></span>
+  <span class="pager-jump">
+    跳转到第 <input type="number" id="jumpInput" min="1" class="pager-input" /> 页
+    <button class="pager-btn" onclick="jumpPage()">跳转</button>
+  </span>
   <button class="pager-btn" id="nextBtn" onclick="goPage(1)">下一页 →</button>
 </nav>
 
@@ -37,7 +41,30 @@ title: 日常 · py886666
     if(next) next.disabled = (currentPage >= totalPages);
     var pager = document.getElementById('pager');
     if(pager) pager.style.display = (totalPages > 1) ? 'flex' : 'none';
+    var jumpInput = document.getElementById('jumpInput');
+    if(jumpInput){ jumpInput.max = totalPages; jumpInput.value = currentPage; }
   }
+  window.jumpPage = function(){
+    var input = document.getElementById('jumpInput');
+    if(!input) return;
+    var p = parseInt(input.value, 10);
+    if(isNaN(p) || p < 1 || p > totalPages){
+      input.value = currentPage;
+      return;
+    }
+    currentPage = p;
+    show();
+    window.scrollTo({top:0, behavior:'smooth'});
+  };
+  // Enter key support
+  document.addEventListener('DOMContentLoaded', function(){
+    var input = document.getElementById('jumpInput');
+    if(input){
+      input.addEventListener('keydown', function(e){
+        if(e.key === 'Enter'){ jumpPage(); }
+      });
+    }
+  });
   window.goPage = function(delta){
     var np = currentPage + delta;
     if(np < 1 || np > totalPages) return;
