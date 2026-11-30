@@ -3,28 +3,48 @@ layout: default
 title: 日常 · py886666
 ---
 
-{% for post in paginator.posts %}
-<article>
+{% for post in site.posts %}
+<article class="post-card">
   <h2>{{ post.title }}</h2>
   <p class="when">{{ post.date | date: "%Y年%-m月%-d日" }} · {{ post.date | date: "%A" | replace: "Monday", "星期一" | replace: "Tuesday", "星期二" | replace: "Wednesday", "星期三" | replace: "Thursday", "星期四" | replace: "Friday", "星期五" | replace: "Saturday", "星期六" | replace: "Sunday", "星期日" }}</p>
   {{ post.content }}
 </article>
 {% endfor %}
 
-{% if paginator.total_pages > 1 %}
-<nav class="pager">
-  {% if paginator.previous_page %}
-    <a class="pager-btn" href="{{ paginator.previous_page_path | relative_url }}">← 上一页</a>
-  {% else %}
-    <span class="pager-btn disabled">← 上一页</span>
-  {% endif %}
-
-  <span class="pager-info">第 {{ paginator.page }} / {{ paginator.total_pages }} 页 · 共 {{ paginator.total_posts }} 条</span>
-
-  {% if paginator.next_page %}
-    <a class="pager-btn" href="{{ paginator.next_page_path | relative_url }}">下一页 →</a>
-  {% else %}
-    <span class="pager-btn disabled">下一页 →</span>
-  {% endif %}
+<nav class="pager" id="pager" style="display:none;">
+  <button class="pager-btn" id="prevBtn" onclick="goPage(-1)">← 上一页</button>
+  <span class="pager-info" id="pageInfo"></span>
+  <button class="pager-btn" id="nextBtn" onclick="goPage(1)">下一页 →</button>
 </nav>
-{% endif %}
+
+<script>
+(function(){
+  var PER_PAGE = 3;
+  var cards = document.querySelectorAll('.post-card');
+  var total = cards.length;
+  var totalPages = Math.ceil(total / PER_PAGE);
+  var currentPage = 1;
+  function show(){
+    cards.forEach(function(c, i){
+      var page = Math.floor(i / PER_PAGE) + 1;
+      c.style.display = (page === currentPage) ? '' : 'none';
+    });
+    var info = document.getElementById('pageInfo');
+    if(info) info.textContent = '第 ' + currentPage + ' / ' + totalPages + ' 页 · 共 ' + total + ' 条';
+    var prev = document.getElementById('prevBtn');
+    var next = document.getElementById('nextBtn');
+    if(prev) prev.disabled = (currentPage <= 1);
+    if(next) next.disabled = (currentPage >= totalPages);
+    var pager = document.getElementById('pager');
+    if(pager) pager.style.display = (totalPages > 1) ? 'flex' : 'none';
+  }
+  window.goPage = function(delta){
+    var np = currentPage + delta;
+    if(np < 1 || np > totalPages) return;
+    currentPage = np;
+    show();
+    window.scrollTo({top:0, behavior:'smooth'});
+  };
+  if(totalPages > 1) show();
+})();
+</script>
